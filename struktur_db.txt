@@ -1,0 +1,29 @@
+Struktur Tabel
+1. bayar_kas
+- bayar_kas_id
+- user_id
+- jumlah_bayar -> varchar
+- tanggal_bayar -> date
+- minggu -> varchar
+
+2. pemasukan_kas
+- pemasukan_kas_id
+- bayar_kas_id -> nullable
+- jenis_pemasukan -> varchar
+- jumlah_pemasukan -> varchar
+- tanggal_pemasukan-> date
+
+3. pengeluaran_kas 
+- pengeluaran_kas_id
+- jenis_pengeluaran -> varchar
+- jumlah_pengeluaran -> varchar
+- tanggal_pengeluaran -> date
+
+4. notifikasi
+- notifikasi_id
+- isi_notif -> varchar
+- jenis_notif (bayar/info) -> varchar
+- tanggal_notif -> date
+
+
+
