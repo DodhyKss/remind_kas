@@ -28,6 +28,11 @@ class ViewServiceProvider extends ServiceProvider
     {
         // data bayar kas
         View::composer('components.app', function ($view) {
+            if (!Auth::check() || Auth::user()->role == 0) {
+                $view->with('status_bayar_minggu_ini', 'Sudah Bayar');
+                return;
+            }
+
             $mingguIni = min(ceil(date('j') / 7), 4);
             $getDataBayarUser = BayarKas::where('user_id', Auth::user()->id)->where('minggu', $mingguIni)->first();
             $status_bayar_minggu_ini = 'Belum Bayar';

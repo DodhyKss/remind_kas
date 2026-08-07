@@ -1,7 +1,37 @@
 {{-- resources/views/components/bottom-nav.blade.php --}}
 
 <div class="bottom-nav">
-    @if(Auth::user()->role == 1) 
+    @if(Auth::user()->role == 0)
+        <a href="{{ route('admin.dashboard.page') }}"
+        class="bn-item {{ request()->routeIs('admin.dashboard.page') ? 'active' : '' }}">
+            <i class="bi bi-grid-1x2-fill bn-icon"></i>
+            <span class="bn-label">Beranda</span>
+        </a>
+
+        <a href="{{ route('admin.kelas.page') }}"
+        class="bn-item {{ request()->routeIs('admin.kelas.page') ? 'active' : '' }}">
+            <i class="bi bi-diagram-3 bn-icon"></i>
+            <span class="bn-label">Kelas</span>
+        </a>
+
+        <div class="bn-fab">
+            <a href="{{ route('admin.kelas.page') }}" class="fab-btn" title="Tambah Kelas">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+        </div>
+
+        <a href="{{ route('admin.siswa.page') }}"
+        class="bn-item {{ request()->routeIs('admin.siswa.page') ? 'active' : '' }}">
+            <i class="bi bi-people bn-icon"></i>
+            <span class="bn-label">Siswa</span>
+        </a>
+
+        <a href="{{ route('admin.profile.page') }}"
+        class="bn-item {{ request()->routeIs('admin.profile.page') ? 'active' : '' }}">
+            <i class="bi bi-person bn-icon"></i>
+            <span class="bn-label">Profil</span>
+        </a>
+    @elseif(Auth::user()->role == 1)
         <a href="{{ route('bendahara.dashboard.page') }}"
         class="bn-item {{ request()->routeIs('bendahara.dashboard.page') ? 'active' : '' }}">
             <i class="bi bi-grid-1x2-fill bn-icon"></i>

@@ -55,7 +55,10 @@ class AuthController extends Controller
         ->where('password', $password)
         ->first();
 
-        if ($user && $user->role == 1) {
+        if ($user && $user->role == 0) {
+            Auth::login($user);
+            return redirect()->route('admin.dashboard.page'); 
+        } else if($user && $user->role == 1) {
             Auth::login($user);
             return redirect()->route('bendahara.dashboard.page'); 
         } else if($user && $user->role == 2) {

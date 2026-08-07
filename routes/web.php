@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Bendahara\BendaharaController;
 use App\Http\Controllers\Siswa\SiswaController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,26 @@ Route::get('auth/register', [AuthController::class, 'registerPage'])->name('auth
 Route::post('auth/register/proses', [AuthController::class, 'prosesRegister'])->name('auth.register.proses');
 Route::post('auth/login/proses', [AuthController::class, 'prosesLogin'])->name('auth.login.proses');
 Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
+// ============================ ROUTE ADMIN =============================
+Route::get('admin/dashboard', [AdminController::class, 'dashboardAdminPage'])->name('admin.dashboard.page');
+
+Route::get('admin/kelas', [AdminController::class, 'kelasPage'])->name('admin.kelas.page');
+Route::post('admin/kelas/tambah', [AdminController::class, 'tambahKelasAct'])->name('admin.kelas.tambah');
+Route::post('admin/kelas/hapus/{id}', [AdminController::class, 'hapusKelasAct'])->name('admin.kelas.hapus');
+
+Route::get('admin/bendahara', [AdminController::class, 'bendaharaPage'])->name('admin.bendahara.page');
+Route::post('admin/bendahara/tambah', [AdminController::class, 'tambahBendaharaAct'])->name('admin.bendahara.tambah');
+Route::post('admin/bendahara/update/{id}', [AdminController::class, 'updateBendaharaAct'])->name('admin.bendahara.update');
+Route::post('admin/bendahara/hapus/{id}', [AdminController::class, 'hapusBendaharaAct'])->name('admin.bendahara.hapus');
+
+Route::get('admin/siswa', [AdminController::class, 'siswaPage'])->name('admin.siswa.page');
+Route::post('admin/siswa/tambah', [AdminController::class, 'tambahSiswaAct'])->name('admin.siswa.tambah');
+Route::post('admin/siswa/update/{id}', [AdminController::class, 'updateSiswaAct'])->name('admin.siswa.update');
+Route::post('admin/siswa/hapus/{id}', [AdminController::class, 'hapusSiswaAct'])->name('admin.siswa.hapus');
+
+Route::get('admin/profile', [AdminController::class, 'profilePage'])->name('admin.profile.page');
+Route::post('admin/profile/update', [AdminController::class, 'updateProfileAct'])->name('admin.profile.update');
 
 // ============================ ROUTE BENDAHARA =========================
 Route::get('bendahara/dashboard', [BendaharaController::class, 'dashboardBendaharaPage'])->name('bendahara.dashboard.page');

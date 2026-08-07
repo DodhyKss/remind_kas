@@ -11,21 +11,55 @@
             <span>Remind Kas</span>
         </div>
         <div class="sb-user">
-            <div class="sb-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}</div>
+            <div class="sb-avatar">{{ strtoupper(substr(auth()->user()->nama_lengkap ?? 'U', 0, 2)) }}</div>
             <div class="sb-user-info">
                 <h6>{{ auth()->user()->nama_lengkap ?? 'Guest' }}</h6>
-                <small>{{ auth()->user()->role == 1 ? 'Bendahara' : 'Siswa' }}</small>
+                <small>{{ auth()->user()->role == 1 ? 'Bendahara' : (auth()->user()->role == 0 ? 'Admin' : 'Siswa') }}</small>
             </div>
-            <div class="sb-role">{{ auth()->user()->role == 1 ? 'Bendahara' : 'Siswa' }}</div>
+            <div class="sb-role">{{ auth()->user()->role == 1 ? 'Bendahara' : (auth()->user()->role == 0 ? 'Admin' : 'Siswa') }}</div>
         </div>
     </div>
 
-    @if(auth()->user()->role == 1)
+    @if(auth()->user()->role == 0)
+        {{-- Navigation Admin --}}
+        <nav class="sb-nav">
+            <div class="sb-section">Utama</div>
+
+            <a class="sb-link {{ request()->routeIs('admin.dashboard.page') ? 'active' : '' }}" href="{{ route('admin.dashboard.page') }}">
+                <div class="si"><i class="bi bi-grid-1x2-fill"></i></div>
+                <span class="sl">Dashboard</span>
+            </a>
+
+            <div class="sb-section">Kelola Data</div>
+
+            <a class="sb-link {{ request()->routeIs('admin.kelas.page') ? 'active' : '' }}" href="{{ route('admin.kelas.page') }}">
+                <div class="si"><i class="bi bi-diagram-3"></i></div>
+                <span class="sl">Manajemen Kelas</span>
+            </a>
+
+            <a class="sb-link {{ request()->routeIs('admin.bendahara.page') ? 'active' : '' }}" href="{{ route('admin.bendahara.page') }}">
+                <div class="si"><i class="bi bi-person-badge"></i></div>
+                <span class="sl">Manajemen Bendahara</span>
+            </a>
+
+            <a class="sb-link {{ request()->routeIs('admin.siswa.page') ? 'active' : '' }}" href="{{ route('admin.siswa.page') }}">
+                <div class="si"><i class="bi bi-people"></i></div>
+                <span class="sl">Manajemen Siswa</span>
+            </a>
+
+            <div class="sb-section">Pengaturan</div>
+
+            <a class="sb-link {{ request()->routeIs('admin.profile.page') ? 'active' : '' }}" href="{{ route('admin.profile.page') }}">
+                <div class="si"><i class="bi bi-person"></i></div>
+                <span class="sl">Profile</span>
+            </a>
+        </nav>
+    @elseif(auth()->user()->role == 1)
         {{-- Navigation Bendahara --}}
         <nav class="sb-nav">
             <div class="sb-section">Utama</div>
 
-            <a class="sb-link {{ request()->routeIs('bendahara.dashboard.page') ? 'active' : '' }}" href="#">
+            <a class="sb-link {{ request()->routeIs('bendahara.dashboard.page') ? 'active' : '' }}" href="{{ route('bendahara.dashboard.page') }}">
                 <div class="si"><i class="bi bi-grid-1x2-fill"></i></div>
                 <span class="sl">Dashboard</span>
             </a>

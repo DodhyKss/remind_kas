@@ -48,7 +48,7 @@
                 <button class="tn-btn" style="background:var(--primary-light);"
                         data-bs-toggle="dropdown" aria-expanded="false" title="Profil">
                     <span style="font-size:12px;font-weight:800;color:var(--primary);">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}
+                        {{ strtoupper(substr(auth()->user()->nama_lengkap ?? 'U', 0, 2)) }}
                     </span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" style="border-radius:14px; border:none; box-shadow:0 8px 32px rgba(58,110,165,0.15); font-family:'Plus Jakarta Sans',sans-serif; min-width:200px; padding:8px;">
@@ -58,7 +58,7 @@
                             <div style="font-size:11px;color:#8aa8c4;">{{ auth()->user()->email ?? '' }}</div>
                         </div>
                     </li>
-                    <li><a class="dropdown-item" href="{{ auth()->user()->role == 1 ? route('bendahara.profile.page') : route('siswa.profile.page') }}" style="border-radius:10px;font-size:13px;font-weight:600;color:#3d5a76;padding:9px 14px;">
+                    <li><a class="dropdown-item" href="{{ auth()->user()->role == 1 ? route('bendahara.profile.page') : (auth()->user()->role == 0 ? route('admin.profile.page') : route('siswa.profile.page')) }}" style="border-radius:10px;font-size:13px;font-weight:600;color:#3d5a76;padding:9px 14px;">
                         <i class="bi bi-person me-2" style="color:var(--primary);"></i>Profil Saya
                     </a></li>
                     <li><hr class="dropdown-divider" style="border-color:#f0f6fc;margin:6px 0;"></li>
