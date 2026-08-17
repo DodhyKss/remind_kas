@@ -1,64 +1,120 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Remind Kas
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi pengelolaan kas kelas untuk sekolah. Dibangun dengan Laravel 8 (PHP 7.3/8.0) dan MySQL 8. Aplikasi ini memungkinkan admin, bendahara, dan siswa untuk mengelola pembayaran kas, pencatatan pemasukan/pengeluaran, serta notifikasi pengingat pembayaran.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Autentikasi** berbasis NIS (Nomor Induk Siswa)
+- **3 Role:** Admin, Bendahara, Siswa
+- **Manajemen Kelas** - CRUD kelas oleh admin
+- **Manajemen User** - admin dapat menambah/mengubah/menghapus bendahara dan siswa
+- **Pembayaran Kas** - siswa dapat membayar kas, bendahara dapat menyetujui/menolak pembayaran
+- **Buku Kas** - pencatatan pemasukan dan pengeluaran oleh bendahara
+- **Laporan** - laporan pembayaran kas, pemasukan, dan pengeluaran
+- **Notifikasi** - pengingat pembayaran kas untuk siswa
+- **Popup "Belum Bayar"** - otomatis muncul untuk siswa/bendahara yang belum membayar
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Role & Hak Akses
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | Keterangan |
+|------|-----------|
+| Admin (`role = 0`) | Mengelola kelas, bendahara, siswa, dan profil sendiri |
+| Bendahara (`role = 1`) | Mengelola kas kelas, pembayaran, buku kas, laporan, notifikasi |
+| Siswa (`role = 2`) | Membayar kas, melihat laporan pembayaran, profil |
 
-## Learning Laravel
+## Akun Seeder
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Role | NIS | Password |
+|------|-----|----------|
+| Admin | `1234567892` | `admin123` |
+| Bendahara | `77.0001` - `77.0036` | Sama dengan NIS |
+| Siswa | Lihat [user.md](user.md) | Sama dengan NIS |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+> **Catatan:** Password disimpan dalam plaintext. Login dilakukan dengan NIS di kolom username.
 
-## Laravel Sponsors
+## Struktur Database
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+| Tabel | Keterangan |
+|-------|-----------|
+| `users` | Data admin, bendahara, siswa (termasuk `role` dan `kelas_id`) |
+| `kelas` | Daftar kelas (VII, VIII, IX dengan berbagai program) |
+| `bayar_kas` | Transaksi pembayaran kas siswa |
+| `pemasukan_kas` | Catatan pemasukan kas (termasuk dari pembayaran siswa) |
+| `pengeluaran_kas` | Catatan pengeluaran kas |
+| `notifikasi` | Notifikasi pengingat pembayaran |
 
-### Premium Partners
+## Instalasi
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Lingkungan Development (Lokal)
 
-## Contributing
+```sh
+# 1. Clone repository
+git clone <url-repo>
+cd remind_kas
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 2. Install dependencies PHP
+composer install
 
-## Code of Conduct
+# 3. Setup environment
+cp .env.example .env
+php artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Edit .env - set database credentials sesuai MySQL Anda
 
-## Security Vulnerabilities
+# 5. Jalankan migrasi dan seeder
+php artisan migrate --seed
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 6. Build asset (jika file publik belum ada)
+npm install && npm run dev
 
-## License
+# 7. Jalankan server
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Aplikasi tersedia di `http://localhost:8000`.
+
+### Docker
+
+```sh
+# Jalankan seluruh stack
+docker compose up -d
+
+# Akses aplikasi
+open http://localhost:8090
+```
+
+Port:
+- **Aplikasi:** `localhost:8090`
+- **MySQL:** `localhost:3307` (root password: `root`)
+
+Inisialisasi pertama kali (setelah container berjalan):
+
+```sh
+docker compose exec app php artisan migrate --seed
+```
+
+Jika mengedit `entrypoint.sh` atau `Dockerfile`:
+
+```sh
+docker compose up -d --build app
+```
+
+## Tech Stack
+
+- **Backend:** Laravel 8.75, PHP 7.3/8.0
+- **Database:** MySQL 8.0
+- **Frontend:** Blade Templates, Bootstrap 5.3.2, Bootstrap Icons
+- **JS Libraries:** SweetAlert2 (via CDN)
+- **Container:** Docker (Apache php:8.0-apache)
+
+## Testing
+
+```sh
+vendor/bin/phpunit
+```
+
+> **Catatan:** Test menggunakan MySQL dari `.env` (bukan database terpisah). Belum ada konfigurasi database test SQLite yang aktif.
+
+## Lisensi
+
+MIT

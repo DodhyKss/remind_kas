@@ -7,6 +7,8 @@ use App\Models\BayarKas;
 use App\Models\PemasukanKas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotifikasiMail;
 
 class BendaharaController extends Controller
 {
@@ -240,13 +242,30 @@ class BendaharaController extends Controller
             'jenis_notif' => 'required',
         ]);
 
+        $tanggal = date('Y-m-d H:i:s');
+
         \App\Models\Notifikasi::create([
             'isi_notif' => $request->isi_notif,
             'jenis_notif' => $request->jenis_notif,
-            'tanggal_notif' => date('Y-m-d H:i:s')
+            'tanggal_notif' => $tanggal
         ]);
 
-        return redirect()->back()->with('success', 'Notifikasi berhasil dikirim!');
+        $pengirim = Auth::user();
+        $penerima = \App\Models\User::where('role', 2)
+            ->where('kelas_id', $pengirim->kelas_id)
+            ->whereNotNull('email')
+            ->where('email', '!=', '')
+            ->get();
+
+        foreach ($penerima as $siswa) {
+            Mail::to($siswa->email)->send(new NotifikasiMail(
+                $request->jenis_notif,
+                $request->isi_notif,
+                $tanggal
+            ));
+        }
+
+        return redirect()->back()->with('success', 'Notifikasi berhasil dikirim! Email telah dikirim ke ' . $penerima->count() . ' siswa.');
     }
 
     public function hapusNotifikasiAct($id) {
