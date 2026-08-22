@@ -4,8 +4,6 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class NotifikasiMail extends Mailable
@@ -23,22 +21,9 @@ class NotifikasiMail extends Mailable
         $this->tanggalNotif = $tanggalNotif;
     }
 
-    public function envelope()
+    public function build()
     {
-        return new Envelope(
-            subject: 'Notifikasi Kelas - ' . $this->jenisNotif,
-        );
-    }
-
-    public function content()
-    {
-        return new Content(
-            view: 'emails.notifikasi',
-        );
-    }
-
-    public function attachments()
-    {
-        return [];
+        return $this->subject('Notifikasi Kelas - ' . $this->jenisNotif)
+                    ->view('emails.notifikasi');
     }
 }
